@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){
+var o=Storage.prototype.setItem;
+Storage.prototype.setItem=function(k,v){
+  o.call(this,k,v);
+  try{if(this===window.localStorage&&parent!==window&&parent.__fbPush)parent.__fbPush(k)}catch(e){}
+};
+})();</script>
+<style>*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none!important}
+html,body{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+*:not(input):not(textarea):not(select):not(.phone):not(.phone *):not(.num):not(.num *){-webkit-user-select:none!important;user-select:none!important}
+*::selection{background:transparent!important;color:inherit!important}
+.phone::selection,.num::selection,.phone *::selection,.num *::selection,input::selection,textarea::selection{background:rgba(201,160,80,.35)!important}
+button,a,[onclick],[role=button],label{outline:none!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important;touch-action:manipulation}
+button:hover,button:active,button:focus,a:hover,a:active,[onclick]:active,[role=button]:active,.btn:hover,.btn:active,.tab:hover,.tab:active,.dpb:hover,.dpb:active,.tpb:hover,.tpb:active{transform:none!important;outline:none!important}
+button,.btn,.tab,.dpb,.tpb{animation:none!important}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<title>العملاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"></noscript>
+<style>
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+  :root{
+    --bg:#ffffff; --card:#ffffff; --line:rgba(15,23,42,.1); --gold:#9a7424; --text:#0f172a; --muted:#64748b; --red:#c62828; --sand:rgba(15,23,42,.06); --tr:.4s cubic-bezier(.23,1,.32,1);
+  }
+  
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',Tahoma,sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+  header{text-align:center;margin-bottom:20px}
+  header h1{margin:0;color:var(--gold);font-size:26px}
+  header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .row{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:560px){.row{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px}
+  input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .phone-line{display:grid;grid-template-columns:130px 1fr;gap:8px;direction:ltr}
+  .phone-line input,.phone-line select{direction:ltr;text-align:left}
+  #otherCode{margin-top:8px;direction:ltr;text-align:left;display:none}
+  button,.btn{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .primary{background:var(--gold);color:#fff;width:100%;padding:12px;font-size:16px}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  textarea{width:100%;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;resize:vertical}
+  textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .msg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .msg-actions .primary{width:auto;flex:1;min-width:130px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .toolbar input{flex:1;min-width:160px}
+  .count{color:var(--muted);font-size:13px;margin:0 2px 10px}
+  .client{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .client h3{margin:0;font-size:18px}
+  .client .num{color:var(--gold);direction:ltr;unicode-bidi:embed;display:inline-block;font-size:15px;margin-bottom:10px}
+  .actions{display:flex;flex-wrap:wrap;gap:6px}
+  .actions .btn{padding:6px 12px;font-size:13px;border-radius:9px;gap:5px}
+  .call{background:transparent;color:var(--text);border:1px solid var(--gold)}
+  .wa{background:#1faa59;color:#fff}
+  .wai{width:15px;height:15px;fill:currentColor;flex:none}
+  .wamsg{background:var(--gold);color:#fff}
+  .small{display:flex;gap:14px;margin-top:10px}
+  .link{background:none;color:var(--muted);padding:0;font-size:13px;font-weight:400;text-decoration:underline}
+  .link.del{color:var(--red)}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b2f33;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+  @media(max-width:420px){.actions .btn{font-size:12px;padding:6px 9px}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+
+  /* ===== ALKAZAZ style (light) ===== */
+  html{scroll-behavior:smooth}
+  body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+  header h1{color:#8a6a1f}
+  .panel,.client{border-radius:1.8rem;background:#fff;box-shadow:rgba(15,23,42,.14) 0 12px 30px -18px}
+  .client{position:relative;overflow:hidden;animation:fadeUp .8s ease both;transition:all var(--tr)}
+  .client::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,#C9A050,#E0BC6B);transform:scaleX(0);transition:transform var(--tr)}
+  .client:hover{transform:translateY(-6px);background:#fffdf7}
+  .client:hover::before{transform:scaleX(1)}
+  .client .num{color:#8a6a1f}
+  .client .chead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .client .av{flex:none;width:44px;height:44px;border-radius:16px;background:linear-gradient(135deg,#1e293b,#0f172a);display:grid;place-items:center;color:#E0BC6B}
+  .client .av svg{width:22px;height:22px;display:block}
+  .client .cinfo{min-width:0}
+  .client .cinfo .num{margin-bottom:0;display:block}
+  button,.btn{border-radius:100px;transition:all var(--tr)}
+  button:hover,.btn:hover{transform:translateY(-3px)}
+  .wai{transition:transform var(--tr)}
+  .btn:hover .wai,button:hover .wai{transform:translateX(3px) scale(1.12)}
+  .primary{background:linear-gradient(135deg,#C9A050,#E0BC6B);color:#0a0f1e;box-shadow:rgba(201,160,80,.45) 0 10px 22px -8px}
+  .ghost{background:#f1f5f9;color:var(--text);border:1px solid rgba(15,23,42,.12)}
+  .call{background:#0ea5e9;color:#fff;border:0}
+  .wa{background:#25D366;color:#fff}
+  .wamsg{background:linear-gradient(135deg,#C9A050,#E0BC6B);color:#0a0f1e}
+  .actions .btn{padding:5px 10px;font-size:12px}
+  input,select,textarea{background:#fff;border:1px solid rgba(15,23,42,.15);border-radius:14px;transition:all var(--tr)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#C9A050;box-shadow:0 0 0 3px rgba(201,160,80,.22)}
+  select option{background:#fff;color:var(--text)}
+  .toast{background:#2b2f33;color:#fff}
+
+  .wrap{max-width:none;padding:4px 4px 24px}
+  .panel{padding:14px;margin-bottom:12px}
+  .row{gap:8px}
+  label{margin-bottom:3px}
+  input,select{padding:10px 12px}
+  .primary{padding:11px}
+  #pickBtn{padding:10px!important}
+  .toolbar{margin-bottom:8px}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
+.phone,.num{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+</style>
+<script>(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false})})();</script>
+<script>(function(){var ok=function(t){return t&&t.closest&&t.closest('input,textarea,[contenteditable=true],.phone,.num')};['contextmenu','selectstart','copy','cut','dragstart'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentNode;if(!ok(t))e.preventDefault()},true)})})();</script>
+<script>(function(){var keep='input,textarea,[contenteditable=true],.phone,.num';function clr(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentNode;if(t&&t.closest&&t.closest(keep))return;var g=window.getSelection&&window.getSelection();if(g&&!g.isCollapsed)g.removeAllRanges()}['touchstart','mousedown','click'].forEach(function(n){document.addEventListener(n,clr,true)})})();</script>
+</head>
+<body>
+<div class="wrap">
+
+  <form class="panel" id="form" autocomplete="off">
+    <div class="row">
+      <div class="full">
+        <label for="name">اسم العميل</label>
+        <input id="name" required>
+      </div>
+      <div class="full">
+        <label for="phone">رقم التليفون</label>
+        <div class="phone-line">
+          <select id="code">
+            <option value="20">+20 مصر</option>
+            <option value="966">+966 السعودية</option>
+            <option value="971">+971 الإمارات</option>
+            <option value="965">+965 الكويت</option>
+            <option value="974">+974 قطر</option>
+            <option value="973">+973 البحرين</option>
+            <option value="968">+968 عُمان</option>
+            <option value="962">+962 الأردن</option>
+            <option value="961">+961 لبنان</option>
+            <option value="218">+218 ليبيا</option>
+            <option value="249">+249 السودان</option>
+            <option value="964">+964 العراق</option>
+            <option value="212">+212 المغرب</option>
+            <option value="44">+44 بريطانيا</option>
+            <option value="1">+1 أمريكا / كندا</option>
+            <option value="49">+49 ألمانيا</option>
+            <option value="39">+39 إيطاليا</option>
+            <option value="7">+7 روسيا</option>
+            <option value="90">+90 تركيا</option>
+            <option value="other">أخرى…</option>
+          </select>
+          <input id="phone" type="tel" inputmode="tel" placeholder="1012345678" required>
+        </div>
+        <input id="otherCode" type="tel" inputmode="numeric" placeholder="اكتب كود الدولة بدون + (مثال: 33)">
+      </div>
+      <div class="full"><button class="primary" id="saveBtn" type="submit">إضافة العميل</button></div>
+      <div class="full"><button class="ghost" id="pickBtn" type="button" style="width:100%;padding:11px;font-size:15px">📇 إضافة عميل من جهات الاتصال</button></div>
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="بحث بالاسم أو الرقم">
+    <button class="ghost" id="exportBtn" type="button">📊 تصدير شيت Excel</button>
+    <button class="ghost" id="msgBtn" type="button">✏️ تعديل الرسالة الجاهزة</button>
+  </div>
+  <div class="panel" id="msgPanel" style="display:none">
+    <label for="msgText">الرسالة الجاهزة (اكتب {الاسم} وهيتبدل باسم العميل)</label>
+    <textarea id="msgText" rows="6"></textarea>
+    <div class="msg-actions">
+      <button class="primary" id="msgSave" type="button">حفظ الرسالة</button>
+      <button class="ghost" id="msgCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   اكتب هنا الرسالة الثابتة اللي هتتبعت لما تدوس زرار "رسالة جاهزة".
+   تقدر تكتب {الاسم} في أي مكان وهيتبدل باسم العميل تلقائي.
+   ============================================================ */
+const FIXED_MESSAGE = `أهلاً {الاسم}،
+معاك عبدالرحمن من Malaz Cleaning لخدمات التنظيف والإدارة الفندقية.
+اكتب هنا الرسالة الثابتة بتاعتك.`;
+
+const KEY = 'malaz_clients_v1';
+const MSG_KEY = 'malaz_fixed_message_v1';
+let clients = [];
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function load(){
+  try { clients = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ clients = []; }
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(clients)); } catch(e){ toast('تعذّر الحفظ في المتصفح'); }
+}
+function toast(msg){ try{ parent.postMessage({type:'cl-toast',msg:String(msg)},'*'); }catch(e){} }
+function getMessage(){
+  try { const m = localStorage.getItem(MSG_KEY); if (m !== null && m.trim()) return m; } catch(e){}
+  return FIXED_MESSAGE;
+}
+function digits(s){ return String(s||'').replace(/\D/g,''); }
+function fullNumber(c){
+  let p = digits(c.phone).replace(/^0+/, '');
+  let code = digits(c.code);
+  if (p.startsWith(code) && p.length > 11) p = p.slice(code.length);
+  return code + p;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function render(){
+  const q = $('search').value.trim().toLowerCase();
+  const qd = digits(q);
+  const shown = clients.filter(c => !q || String(c.name||'').toLowerCase().includes(q) || (qd && fullNumber(c).includes(qd)));
+  $('count').textContent = clients.length ? `العدد: ${shown.length} من ${clients.length}` : '';
+  if (!shown.length){
+    $('list').innerHTML = `<div class="empty">${clients.length ? 'مفيش نتائج للبحث ده' : 'لسه مفيش عملاء. ضيف أول عميل من الفورم فوق.'}</div>`;
+    return;
+  }
+  const tpl = getMessage();
+  $('list').innerHTML = shown.map(c => {
+    const n = fullNumber(c);
+    const msg = encodeURIComponent(tpl.replaceAll('{الاسم}', () => c.name));
+    return `<div class="client">
+      <div class="chead">
+        <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+        <div class="cinfo">
+          <h3>${esc(c.name)}</h3>
+          <span class="num">+${n}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn call" href="tel:+${n}">📞 اتصال</a>
+        <a class="btn wa" href="https://wa.me/${n}" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> واتساب</a>
+        <a class="btn wamsg" href="https://wa.me/${n}?text=${msg}" target="_blank" rel="noopener">✉️ رسالة جاهزة</a>
+      </div>
+      <div class="small">
+        <button class="link" data-edit="${c.id}">تعديل</button>
+        <button class="link del" data-del="${c.id}">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function currentCode(){
+  return $('code').value === 'other' ? digits($('otherCode').value) : $('code').value;
+}
+function resetForm(){
+  editingId = null;
+  $('form').reset();
+  $('otherCode').style.display = 'none';
+  $('saveBtn').textContent = 'إضافة العميل';
+}
+
+$('code').addEventListener('change', () => {
+  const o = $('code').value === 'other';
+  $('otherCode').style.display = o ? 'block' : 'none';
+  if (o) $('otherCode').focus();
+});
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  const phone = digits($('phone').value);
+  const code = currentCode();
+  if (!name || !phone || !code){ toast('اكمل الاسم والكود والرقم'); return; }
+  if (editingId){
+    const c = clients.find(x => x.id === editingId);
+    if (c){ c.name = name; c.phone = phone; c.code = code; }
+    toast('تم تعديل العميل');
+  } else {
+    clients.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), name, phone, code });
+    toast('تمت إضافة العميل');
+  }
+  save(); resetForm(); render();
+});
+
+$('list').addEventListener('click', e => {
+  const el = e.target.closest('[data-del],[data-edit]');
+  if (!el) return;
+  const del = el.dataset.del, ed = el.dataset.edit;
+  if (del){
+    const c = clients.find(x => x.id === del);
+    if (c && confirm(`حذف العميل "${c.name}"؟ (هيتنقل للمحذوف مؤخراً)`)){ try{ parent.postMessage({type:'trash-add',kind:'client',data:c},'*'); }catch(e){} clients = clients.filter(x => x.id !== del); save(); render(); }
+  }
+  if (ed){
+    const c = clients.find(x => x.id === ed); if (!c) return;
+    editingId = ed;
+    $('name').value = c.name; $('phone').value = c.phone;
+    const known = [...$('code').options].some(o => o.value === c.code);
+    $('code').value = known ? c.code : 'other';
+    $('otherCode').style.display = known ? 'none' : 'block';
+    if (!known) $('otherCode').value = c.code;
+    $('saveBtn').textContent = 'حفظ التعديل';
+    try{ parent.postMessage({type:'cl-top'},'*'); }catch(e){} $('name').focus({preventScroll:true});
+  }
+});
+
+$('exportBtn').addEventListener('click', exportExcel);
+
+/* ---- إضافة من جهات الاتصال (الاختيار بيتم من الصفحة الأم) ---- */
+function splitTel(tel){
+  const raw = String(tel||'').trim(); let d = digits(raw);
+  if(!d) return null;
+  if(raw.startsWith('+') || d.startsWith('00')){
+    if(d.startsWith('00')) d = d.slice(2);
+    const codes = [...$('code').options].map(o=>o.value).filter(v=>v!=='other').sort((a,b)=>b.length-a.length);
+    const code = codes.find(c=>d.startsWith(c));
+    if(!code) return null;
+    return { code, phone: d.slice(code.length).replace(/^0+/,'') };
+  }
+  return { code:'20', phone: d.replace(/^0+/,'') };
+}
+$('pickBtn').addEventListener('click', ()=>{ parent.postMessage({type:'pick-contact'}, '*'); });
+window.addEventListener('message', e=>{
+  const d = e.data;
+  if(!d || d.type!=='contacts') return;
+  if(d.error){ toast(d.error); return; }
+  let added = 0, dup = 0, manual = null;
+  (d.list||[]).forEach(c=>{
+    const name = (c.name||'').trim() || 'بدون اسم';
+    const r = splitTel(c.tel);
+    if(!r){ manual = manual || { name, tel:c.tel }; return; }
+    const exists = clients.some(x=>fullNumber(x) === fullNumber({phone:r.phone, code:r.code}));
+    if(exists){ dup++; return; }
+    clients.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), name, phone:r.phone, code:r.code });
+    added++;
+  });
+  if(added){ save(); render(); }
+  if(manual){
+    $('name').value = manual.name; $('phone').value = digits(manual.tel);
+    $('code').value = 'other'; $('otherCode').style.display = 'block'; $('otherCode').focus();
+    toast('كود الدولة مش معروف، كمّل البيانات واضغط إضافة');
+  } else if(added){ toast(added>1 ? `تمت إضافة ${added} عملاء` : 'تمت إضافة العميل'); }
+  else if(dup){ toast('العميل موجود بالفعل'); }
+});
+
+let xlsxP = null;
+function loadXLSX(){
+  if (window.XLSX) return Promise.resolve(true);
+  if (xlsxP) return xlsxP;
+  xlsxP = new Promise(res => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    s.onload = () => res(!!window.XLSX);
+    s.onerror = () => { xlsxP = null; res(false); };
+    document.head.appendChild(s);
+    setTimeout(() => res(!!window.XLSX), 10000);
+  });
+  return xlsxP;
+}
+async function exportExcel(){
+  if (!clients.length){ toast('مفيش بيانات للتصدير'); return; }
+  const rows = [
+    ['م', 'اسم العميل', 'كود الدولة', 'رقم الهاتف', 'الرقم كاملًا'],
+    ...clients.map((c, i) => [
+      i + 1,
+      String(c.name || ''),
+      '+' + digits(c.code),
+      digits(c.phone),
+      '+' + fullNumber(c)
+    ])
+  ];
+
+  toast('جاري تجهيز الملف…');
+  await loadXLSX();
+  // Create a real .xlsx workbook when the Excel library is available.
+  if (window.XLSX && XLSX.utils && XLSX.writeFile) {
+    try {
+      const worksheet = XLSX.utils.aoa_to_sheet(rows);
+      worksheet['!cols'] = [
+        {wch: 6}, {wch: 28}, {wch: 14}, {wch: 20}, {wch: 22}
+      ];
+      // Keep phone values as text so leading zeros and +country codes remain intact.
+      for (let r = 1; r < rows.length; r++) {
+        for (let c = 2; c <= 4; c++) {
+          const cell = worksheet[XLSX.utils.encode_cell({r, c})];
+          if (cell) cell.t = 's';
+        }
+      }
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'العملاء');
+      XLSX.writeFile(workbook, 'سجل-العملاء.xlsx', {compression: true});
+      toast('تم تصدير ملف Excel بنجاح');
+      return;
+    } catch (err) {
+      // If library export fails, continue to a CSV file that Excel can open.
+    }
+  }
+
+  // Offline fallback: a valid UTF-8 CSV, not HTML renamed to .xls.
+  const csv = rows.map(row => row.map(value => {
+    let v = String(value ?? '');
+    if (/^[=+@\-\t\r]/.test(v) && !/^\+\d/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  }).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff', csv], {type: 'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'سجل-العملاء.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('تم التصدير بصيغة CSV المتوافقة مع Excel');
+}
+
+$('search').addEventListener('input', render);
+
+$('msgBtn').addEventListener('click', () => {
+  const open = $('msgPanel').style.display === 'none';
+  $('msgPanel').style.display = open ? 'block' : 'none';
+  if (open){ $('msgText').value = getMessage(); $('msgText').focus(); }
+});
+$('msgCancel').addEventListener('click', () => { $('msgPanel').style.display = 'none'; });
+$('msgSave').addEventListener('click', () => {
+  const v = $('msgText').value.trim();
+  if (!v){ toast('اكتب الرسالة الأول'); return; }
+  try { localStorage.setItem(MSG_KEY, v); } catch(e){ toast('تعذّر الحفظ في المتصفح'); return; }
+  $('msgPanel').style.display = 'none'; render(); toast('تم حفظ الرسالة');
+});
+
+load(); render();
+function _h(){ try{ parent.postMessage({type:'cl-h',h:Math.ceil(document.body.getBoundingClientRect().height)},'*'); }catch(e){} }
+if('ResizeObserver' in window) new ResizeObserver(_h).observe(document.body);
+window.addEventListener('load',_h); _h();
+</script>
+<script>
+window.addEventListener('message',function(e){
+  if(e.data&&e.data.type==='fb-reload'){try{load();render();if(typeof _h==='function')_h()}catch(err){}}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="تطبيق ملاذ لإدارة حجوزات الهاوس كيب، البروكرات، العمال والمرتبات، والعملاء مع مزامنة سحابية عبر Firebase.">
+<meta name="theme-color" content="#C9A050">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ملاذ">
+<title>ملاذ | حجوزات الهاوس كيب</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2">
+<style>i.fas,i.fab,i.far{display:inline-block;min-width:1em;min-height:1em}</style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:ital,wght@1,500&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+<link rel="stylesheet" href="./styles.css">
+<script>(function(){var p=function(e){e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,p,{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false})})();</script>
+<script>(function(){var ok=function(t){return t&&t.closest&&t.closest('input,textarea,[contenteditable=true],.phone,.num')};['contextmenu','selectstart','copy','cut','dragstart'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentNode;if(!ok(t))e.preventDefault()},true)})})();</script>
+<script>(function(){var keep='input,textarea,[contenteditable=true],.phone,.num';function clr(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentNode;if(t&&t.closest&&t.closest(keep))return;var g=window.getSelection&&window.getSelection();if(g&&!g.isCollapsed)g.removeAllRanges()}['touchstart','mousedown','click'].forEach(function(n){document.addEventListener(n,clr,true)})})();</script>
+<script>(function(){var st=null;
+function el(i){return document.getElementById(i)}
+document.addEventListener('touchstart',function(e){var d=el('drawer');if(!d||!d.classList.contains('on')||e.touches.length!==1||!d.contains(e.target)&&e.target!==el('ov'))return;st={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,lock:null,t:Date.now()}},{passive:true});
+document.addEventListener('touchmove',function(e){if(!st)return;var d=el('drawer'),o=el('ov');var dx=e.touches[0].clientX-st.x,dy=e.touches[0].clientY-st.y;
+if(!st.lock&&(Math.abs(dx)>8||Math.abs(dy)>8))st.lock=Math.abs(dx)>Math.abs(dy)?'x':'y';
+if(st.lock!=='x')return;dx=Math.max(0,dx);st.dx=dx;d.style.transition='none';d.style.transform='translateX('+dx+'px)';o.style.transition='none';o.style.opacity=Math.max(0,1-dx/d.offsetWidth)},{passive:true});
+function end(){if(!st)return;var s=st;st=null;if(s.lock!=='x')return;var d=el('drawer'),o=el('ov');
+var fast=s.dx/Math.max(1,Date.now()-s.t)>0.5,close=s.dx>d.offsetWidth*0.3||(fast&&s.dx>30);
+d.style.transition='';d.style.transform='';o.style.transition='';o.style.opacity='';if(close)closeMenu()}
+document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();</script>
+</head>
+<body>
+<div id="splash" dir="ltr" aria-hidden="true">
+  <img class="sp-logo" src="./assets/lotus.webp" alt="ملاذ">
+  <div class="sp-text">
+    <div class="sp-l1" id="sp1">welcome to</div>
+    <div class="sp-img" id="sp2"><img src="./assets/wordmark-top.webp" alt="Malaz Cleaning"><i class="sp-cr2"></i></div>
+    <div class="sp-img" id="sp3"><img src="./assets/wordmark-sub.webp" alt="for housekeeping services"><i class="sp-cr2"></i></div>
+  </div>
+  <div class="sp-orn"><i></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.7 4.6 2.7 8.1 6.4 9.5-3.7 1.4-5.7 4.9-6.4 11.5-.7-6.6-2.7-10.1-6.4-11.5 3.7-1.4 5.7-4.9 6.4-9.5z"/></svg><i></i></div>
+</div>
+<script>
+(function(){
+  var sp=document.getElementById('splash');document.body.classList.add('sp');
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var cr=document.createElement('i');cr.className='sp-cr';
+  function prep(id){var el=document.getElementById(id);el.innerHTML=Array.from(el.textContent).map(function(c){return '<span style="opacity:0">'+(c===' '?'&nbsp;':c)+'</span>'}).join('');return el}
+  async function type(el,ms){for(var i=0;i<el.children.length;i++){el.children[i].style.opacity=1;el.children[i].after(cr);await sleep(ms)}}
+  var l1=prep('sp1'),w2=document.getElementById('sp2'),w3=document.getElementById('sp3');
+  async function reveal(w,n,ms,keep){var img=w.querySelector('img'),c=w.querySelector('.sp-cr2');if(cr.parentNode)cr.remove();c.style.opacity=1;
+    for(var i=1;i<=n;i++){var p=i/n*100;img.style.clipPath='inset(0 '+(100-p)+'% 0 0)';c.style.left=p+'%';await sleep(ms)}
+    if(!keep)c.style.opacity=0}
+  (async function(){
+    await sleep(300);
+    await type(l1,28);await sleep(140);
+    await reveal(w2,14,36,false);await sleep(140);
+    await reveal(w3,25,18,true);sp.classList.add('done');
+  })();
+  setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove();document.body.classList.remove('sp')},450)},2600);
+})();
+</script>
+
+<header>
+  <button class="menu-btn" onclick="openMenu()" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="brand"><h1 dir="ltr" class="wmslot" data-h="34" aria-label="malaz cleaning"></h1><small>حجوزات البروكر</small></div>
+  <button type="button" id="fbBadge" class="fb-badge local" aria-label="حالة المزامنة"><span class="dot"></span><span class="lbl">حفظ محلي</span></button>
+</header>
+
+<script>
+document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('img,svg.wm,.wmslot,.dbrand,.sp-img,#splash,.brand'))e.preventDefault()},true);
+window.WM_SRC=new URL('./assets/wordmark-top.webp',location.href).href;
+window.LOGO_SRC=new URL('./assets/lotus.webp',location.href).href;
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.brandimg').forEach(function(i){i.src=window.WM_SRC});
+  document.querySelectorAll('.lotusimg').forEach(function(i){i.src=window.LOGO_SRC});
+});
+</script>
+
+<div class="ov" id="ov" onclick="closeMenu()"></div>
+<nav class="drawer" id="drawer">
+  <div class="dh"><div class="dbrand"><img class="lotusimg" src="./assets/lotus.webp" alt="ملاذ" style="height:38px"><span class="wmslot" data-h="27" aria-label="malaz cleaning"></span></div><button onclick="closeMenu()" aria-label="إغلاق">✕</button></div>
+  <button class="mi" id="mi-rs" onclick="goMenu('rs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/></svg><span>الحجوزات</span></button>
+  <button class="mi" id="mi-h" onclick="goMenu('b')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>بروكرات</span></button>
+  <button class="mi" id="mi-w" onclick="goMenu('w')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.2c2.7.2 4.5 2.2 4.5 5.3"/></svg><span>العمال</span></button>
+  <button class="mi" id="mi-cl" onclick="goMenu('cl')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.4-2 1.9-3 3.5-3s3.1 1 3.5 3M15 9h3M15 12.5h3"/></svg><span>العملاء</span></button>
+  <button class="mi" id="mi-nt" onclick="goMenu('nt')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg><span>ملاحظات</span></button>
+  <button class="mi" id="mi-tr" onclick="goMenu('tr')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>المحذوف مؤخراً</span></button>
+
+  <div class="drawer-sep"></div>
+  <div class="drawer-sec">النسخ الاحتياطي والتطبيق</div>
+  <button class="mi sub-mi gold" id="pwaInstallBtn" style="display:none" onclick="pwaInstall()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>تثبيت التطبيق على الجهاز</span></button>
+  <button class="mi sub-mi" onclick="closeMenu();window.backupAll&&backupAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>نسخة احتياطية كاملة</span></button>
+  <button class="mi sub-mi" onclick="closeMenu();window.restoreAll&&restoreAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>استعادة نسخة احتياطية</span></button>
+
+  <div class="drawer-foot">
+    <div class="acc-box" id="fbAccBox"><span>الحالة:</span><b>جاري التحقق…</b></div>
+    <button class="mi sub-mi" id="fbSetupBtn" style="display:none" onclick="fbOpenSetup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg><span>إعداد ربط Firebase</span></button>
+    <button class="mi sub-mi" id="fbSyncBtn" style="display:none" onclick="fbManualSync()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>مزامنة الآن</span></button>
+    <button class="mi sub-mi danger" id="fbLogoutBtn" style="display:none" onclick="fbSignOut()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>تسجيل الخروج</span></button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- الصفحة الرئيسية: البروكرات -->
+<div id="home">
+  <div class="card">
+    <h2>إضافة بروكر</h2>
+    <div class="row">
+      <div class="f"><label>اسم البروكر</label><input id="cn" placeholder="الاسم"></div>
+      <div style="align-self:flex-end"><button class="btn" onclick="addClient()"><i class="fas fa-plus"></i> إضافة</button></div>
+    </div>
+  </div>
+  <div class="card" style="padding:12px"><input id="q" placeholder="ابحث بالاسم…" oninput="renderHome()"></div>
+  <div class="clients" id="clients"></div>
+</div>
+
+<!-- صفحة البروكر -->
+<div id="cpage" class="hide">
+  <div class="top">
+    <div class="row">
+      <button class="btn" onclick="brSend(this)"><i class="fas fa-paper-plane"></i> إرسال الحجوزات</button>
+      <button class="btn red sm" onclick="delClient()"><i class="fas fa-trash"></i> حذف البروكر</button>
+    </div>
+  </div>
+  <div class="top"><h2 id="ctitle"></h2></div>
+  <div class="stats" id="stats"></div>
+  <button class="btn" id="addbtn" style="width:100%;padding:12px;font-size:16px;margin-bottom:14px" onclick="openForm()"><i class="fas fa-plus"></i> إضافة حجز</button>
+  <div class="rshead">الحجوزات</div>
+  <div id="bl"></div>
+</div>
+
+<!-- صفحة إضافة / تعديل حجز -->
+<div id="fpage" class="hide">
+  <div class="top">
+    <h2 id="fname" style="font-size:18px"></h2>
+  </div>
+  <div class="card" id="fcard">
+    <h2 id="ftitle">إضافة حجز</h2>
+    <div class="row">
+      <div class="f"><label>تفاصيل الوحدة</label>
+        <input id="bt" placeholder="مثال: استديو"></div>
+      <div class="f"><label>المكان</label><input id="bp" placeholder="مثال: مراسي"></div>
+      <div class="f"><label>رقم الوحدة</label><input id="bu" placeholder="رقم الوحدة"></div>
+      <div class="f"><label>يوم التنظيف</label><input id="bd" type="date"></div>
+      <div class="f" style="flex:1 1 100%"><label>الساعة</label>
+        <div class="tm" dir="ltr">
+          <input id="b_th" type="text" inputmode="numeric" maxlength="2" placeholder="--" aria-label="ساعة" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)$('b_tm').focus()" onblur="rsClampT(this,1,12)">
+          <b>:</b>
+          <input id="b_tm" type="text" inputmode="numeric" maxlength="2" placeholder="--" aria-label="دقيقة" oninput="this.value=this.value.replace(/\D/g,'')" onblur="rsClampT(this,0,59)">
+          <button type="button" id="b_tp" class="tpb" value="am" onclick="bTogglePeriod()" aria-label="ص / م">ص</button>
+        </div></div>
+      <div class="f"><label>القائم بالتنظيف</label><input id="bc" placeholder="اسم العامل"></div>
+      <div class="f"><label>الحساب (جنيه)</label><input id="bm" type="number" min="0" inputmode="numeric"></div>
+      <div class="f"><label>الحالة</label>
+        <select id="bs"><option value="0">غير مدفوع</option><option value="1">مدفوع</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="sv" onclick="saveBooking()">حفظ الحجز</button>
+      <button class="btn gray" id="cx" onclick="closeForm()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- صفحة العمال -->
+<div id="wpage" class="hide">
+  <iframe id="wkFrame" title="العمال" style="width:100%;height:640px;border:0;display:block;background:transparent"></iframe>
+</div>
+
+<!-- صفحة العملاء -->
+<div id="clpage" class="hide">
+  <iframe id="clFrame" title="العملاء" style="width:100%;height:640px;border:0;display:block;background:transparent"></iframe>
+</div>
+
+<!-- صفحة الملاحظات -->
+<div id="ntpage" class="hide">
+  <button class="btn" style="width:100%;padding:12px;font-size:16px;margin-bottom:14px" onclick="ntOpenForm()"><i class="fas fa-plus"></i> إضافة ملاحظة</button>
+  <div class="card" style="padding:12px"><input id="ntq" placeholder="ابحث في الملاحظات…" oninput="renderNotes()"></div>
+  <div id="ntlist"></div>
+</div>
+
+<!-- صفحة إضافة / تعديل ملاحظة -->
+<div id="ntfpage" class="hide">
+  <div class="card">
+    <h2 id="ntftitle">إضافة ملاحظة</h2>
+    <label>العنوان</label><input id="nt_title">
+    <label style="margin-top:12px">الملاحظة</label><textarea id="nt_text" rows="6"></textarea>
+    <div class="row" style="margin-top:16px"><button class="btn" onclick="ntSave()">حفظ</button><button class="btn gray" onclick="ntClose()">إلغاء</button></div>
+  </div>
+</div>
+
+<!-- المحذوف مؤخراً -->
+<div id="trpage" class="hide">
+  <div class="card" style="padding:12px"><input id="trq" placeholder="ابحث في المحذوف…" oninput="renderTrash()"></div>
+  <div id="trlist"></div>
+</div>
+
+<!-- صفحة الحجوزات (حجوزات العملاء) -->
+<div id="rspage" class="hide">
+  <div class="card dp">
+    <div class="r1">
+      <button class="dpb" onclick="rsShift(-1)" aria-label="اليوم السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <input type="text" id="rs_day" readonly onclick="rsCalOpen()" aria-label="اختيار التاريخ">
+      <button class="dpb" onclick="rsShift(1)" aria-label="اليوم التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="r2"><button class="btn sm hide" id="rstodaybtn" onclick="rsToday()">اليوم</button><span class="dow" id="rsdow"></span></div>
+  </div>
+  <button class="btn" style="width:100%;padding:12px;font-size:16px;margin-bottom:14px" onclick="rsOpenForm()"><i class="fas fa-plus"></i> إضافة حجز</button>
+  <div class="card" style="padding:12px"><div style="display:flex;gap:8px;align-items:center"><button class="btn sm" onclick="rsStatement()"><i class="fas fa-file-pdf"></i> كشف حساب</button><input id="rsq" placeholder="ابحث بالاسم أو الرقم أو المنطقة…" oninput="renderRes()" style="flex:1;min-width:0"></div></div>
+  <div class="stats" id="rsstats"></div>
+  <div class="rshead" id="rshead"></div>
+  <div id="rslist"></div>
+</div>
+
+<!-- صفحة إضافة / تعديل حجز عميل -->
+<div id="rsfpage" class="hide">
+  <div class="card">
+    <h2 id="rsftitle">إضافة حجز</h2>
+    <div class="row">
+      <div class="f"><label>اسم العميل</label><input id="rs_name" placeholder="الاسم"></div>
+      <div class="f"><label>رقم التليفون</label><input id="rs_phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
+      <input id="rs_date" type="hidden">
+      <div class="f"><label>الساعة</label>
+        <div class="tm" dir="ltr">
+          <input id="rs_th" type="text" inputmode="numeric" maxlength="2" placeholder="--" aria-label="ساعة" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)$('rs_tm').focus()" onblur="rsClampT(this,1,12)">
+          <b>:</b>
+          <input id="rs_tm" type="text" inputmode="numeric" maxlength="2" placeholder="--" aria-label="دقيقة" oninput="this.value=this.value.replace(/\D/g,'')" onblur="rsClampT(this,0,59)">
+          <button type="button" id="rs_tp" class="tpb" value="am" onclick="rsTogglePeriod()" aria-label="ص / م">ص</button>
+        </div></div>
+      <div class="f"><label>القرية / المنطقة</label><input id="rs_area" placeholder="مثال: مراسي"></div>
+      <div class="f"><label>رقم الوحدة</label><input id="rs_chalet" placeholder="رقم الوحدة"></div>
+      <div class="f"><label>تفاصيل الوحدة</label><input id="rs_details" placeholder="مثال: الدور الثاني - 3 غرف"></div>
+      <div class="f"><label>الحساب (جنيه)</label><input id="rs_price" type="number" min="0" inputmode="numeric"></div>
+      <div class="f"><label>الحالة</label><select id="rs_paid"><option value="0">غير مدفوع</option><option value="1">مدفوع</option></select></div>
+    </div>
+    <div style="margin-top:12px"><label>ملاحظات</label><textarea id="rs_notes" rows="3" style="min-height:90px" placeholder="أي ملاحظات على الحجز…"></textarea></div>
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="rsSave()">حفظ الحجز</button><button class="btn gray" onclick="rsClose()">إلغاء</button></div>
+  </div>
+</div>
+
+</div>
+
+<div class="ov" id="calov" onclick="rsCalClose()"></div>
+<div class="calbox" id="calbox" aria-hidden="true">
+  <div class="calh"><button class="dpb" onclick="rsCalNav(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><b id="caltitle"></b><button class="dpb" onclick="rsCalNav(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="calw" id="calw"></div>
+  <div class="calg" id="calg"></div>
+  <div class="calf"><div class="lg"><span><i class="cd g"></i> متاح</span><span><i class="cd r"></i> محجوز</span></div><button class="btn sm" onclick="rsCalToday()">اليوم</button></div>
+</div>
+<div class="gtoast" id="gtoast"></div>
+
+<script id="clear-sel">
+(function(){
+var KEEP='.phone,.num,input,textarea,[contenteditable=true]';
+function inKeep(n){if(n&&n.nodeType===3)n=n.parentNode;return !!(n&&n.closest&&n.closest(KEEP))}
+function collapseInputs(except){
+var l=document.querySelectorAll('input,textarea');
+for(var i=0;i<l.length;i++){var x=l[i];if(x===except)continue;
+try{if(x.selectionStart!==x.selectionEnd){x.setSelectionRange(x.selectionEnd,x.selectionEnd)}}catch(e){}}
+if(document.activeElement&&document.activeElement!==except&&document.activeElement.readOnly){try{document.activeElement.blur()}catch(e){}}
+}
+function clearAll(t){
+var s=window.getSelection&&window.getSelection();
+if(s&&s.rangeCount&&!inKeep(t))s.removeAllRanges();
+collapseInputs(t&&t.closest?t.closest('input,textarea'):null);
+}
+function clr(e){
+var t=e.target;if(t&&t.nodeType===3)t=t.parentNode;
+if(t&&t.closest&&t.closest('.phone,.num,input,textarea'))return;
+clearAll(t);
+setTimeout(function(){clearAll(t)},0);
+setTimeout(function(){clearAll(t)},120);
+}
+['touchstart','touchend','pointerdown','mousedown','click'].forEach(function(n){document.addEventListener(n,clr,{capture:true,passive:true})});
+document.addEventListener('selectionchange',function(){
+var s=window.getSelection();if(!s||!s.rangeCount||s.isCollapsed)return;
+if(!inKeep(s.anchorNode)||!inKeep(s.focusNode))s.removeAllRanges();
+});
+})();
+</script>
+<script src="./firebase-config.js"></script>
+<script src="./firebase-sync.js"></script>
+</body>
+</html>

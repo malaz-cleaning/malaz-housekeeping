@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // السماح بالقراءة والكتابة فقط للمستخدمين المسجلين عبر Firebase Authentication
+    // في مجموعة التطبيق الخاصة بملاذ (malaz_housekeeping)
+    match /malaz_housekeeping/{docId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // رفض أي مسار آخر افتراضياً لحماية قاعدة البيانات
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
